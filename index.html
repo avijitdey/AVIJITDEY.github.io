@@ -167,5 +167,53 @@ const full0=full;
   });
 })();
 </script>
+<script>
+let mine=false;
+const q=new URLSearchParams(location.search).get('edit');
+try{
+  if(q==='off')localStorage.removeItem('owner');else if(q!==null)localStorage.setItem('owner','1');
+  mine=localStorage.getItem('owner')==='1';
+}catch(e){mine=q!==null&&q!=='off';}
+if(!window.claude&&mine){
+  const url='https://api.github.com/repos/avijitdey/AVIJITDEY.github.io/contents/index.html';
+  const sel='h1,header p,td:first-child,.job h3,.job p,.pg>p,.pg li';
+  let before=null;const changed=new Map();
+  fields.forEach(el=>el.addEventListener('input',()=>changed.set(el,el.innerText)));
+  eb.hidden=false;
+  eb.addEventListener('click',async()=>{
+    if(!before){
+      clearInterval(window.typing);tag.textContent=full0;
+      before=true;
+      document.body.classList.add('editing');fields.forEach(el=>el.contentEditable='plaintext-only');
+      eb.textContent='Save';st.textContent='Click any outlined text to change it.';return;
+    }
+    const token=prompt('Paste your GitHub token');
+    if(!token)return;
+    const headers={Authorization:'Bearer '+token.trim(),Accept:'application/vnd.github+json'};
+    eb.disabled=true;st.textContent='Saving…';
+    try{
+      const r=await fetch(url+'?ref=main',{headers,cache:'no-store'});
+      if(!r.ok)throw new Error(r.status);
+      const file=await r.json();
+      const bytes=Uint8Array.from(atob(file.content.replace(/\s/g,'')),c=>c.charCodeAt(0));
+      const doc=new DOMParser().parseFromString(new TextDecoder().decode(bytes),'text/html');
+      const old=doc.querySelectorAll(sel);
+      if(old.length!==fields.length)throw new Error('page is out of date, reload');
+      fields.forEach((el,i)=>{
+        if(!changed.has(el))return;
+        old[i].textContent='';
+        changed.get(el).trim().split('\n').forEach((line,n)=>{if(n)old[i].append(doc.createElement('br'));old[i].append(line);});
+      });
+      const out=new TextEncoder().encode('<!DOCTYPE html>\n'+doc.documentElement.outerHTML);
+      let bin='';out.forEach(b=>bin+=String.fromCharCode(b));
+      const w=await fetch(url,{method:'PUT',headers,body:JSON.stringify({message:'Update portfolio details',content:btoa(bin),sha:file.sha,branch:'main'})});
+      if(!w.ok)throw new Error(w.status);
+      before=null;changed.clear();document.body.classList.remove('editing');fields.forEach(el=>el.removeAttribute('contenteditable'));
+      eb.textContent='Edit details';st.textContent='Saved. The live site updates in 1–2 minutes.';
+    }catch(e){st.textContent='Not saved ('+e.message+'). Check your token.';}
+    eb.disabled=false;
+  });
+}
+</script>
 </body>
 </html>
