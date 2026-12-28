@@ -172,18 +172,23 @@ const full0=full;
 })();
 </script>
 <script>
-let mine=false;
 const q=new URLSearchParams(location.search).get('edit');
+let token=null;
 try{
-  if(q==='off')localStorage.removeItem('owner');else if(q!==null)localStorage.setItem('owner','1');
-  mine=localStorage.getItem('owner')==='1';
-}catch(e){mine=q!==null&&q!=='off';}
-if(!window.claude&&mine){
+  localStorage.removeItem('owner');
+  if(q==='off')localStorage.removeItem('gh-token');
+  token=localStorage.getItem('gh-token');
+}catch(e){}
+if(!window.claude&&!token&&q!==null&&q!=='off')token=(prompt('Paste your GitHub token')||'').trim();
+if(!window.claude&&token){
   const url='https://api.github.com/repos/avijitdey/AVIJITDEY.github.io/contents/index.html';
   const sel='h1,header p,td:first-child,.job h3,.job p,.pg>p,.pg li';
   let before=null;const changed=new Map();
   fields.forEach(el=>el.addEventListener('input',()=>changed.set(el,el.innerText)));
-  eb.hidden=false;
+  fetch('https://api.github.com/repos/avijitdey/AVIJITDEY.github.io',{headers:{Authorization:'Bearer '+token},cache:'no-store'}).then(async r=>{
+    if(r.status===401){try{localStorage.removeItem('gh-token');}catch(e){}return;}
+    if(r.ok&&(await r.json()).permissions?.push){try{localStorage.setItem('gh-token',token);}catch(e){}eb.hidden=false;}
+  }).catch(()=>{});
   eb.addEventListener('click',async()=>{
     if(!before){
       clearInterval(window.typing);tag.textContent=full0;
@@ -191,9 +196,7 @@ if(!window.claude&&mine){
       document.body.classList.add('editing');fields.forEach(el=>el.contentEditable='plaintext-only');
       eb.textContent='Save';st.textContent='Click any outlined text to change it.';return;
     }
-    const token=prompt('Paste your GitHub token');
-    if(!token)return;
-    const headers={Authorization:'Bearer '+token.trim(),Accept:'application/vnd.github+json'};
+    const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
     eb.disabled=true;st.textContent='Saving…';
     try{
       const r=await fetch(url+'?ref=main',{headers,cache:'no-store'});
