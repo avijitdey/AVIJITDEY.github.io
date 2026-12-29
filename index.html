@@ -136,6 +136,8 @@ header>nav.pin{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-
 <div id="pin-mark" aria-hidden="true"></div>
 <nav><a href="#home">Home</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#awards">🏆 Awards</a><a href="Avijit-Dey-CV.pdf" download="">⬇ Download CV</a><button id="edit" type="button" hidden="" style="font:inherit;padding:8px 16px;border-radius:99px;border:1px solid #fff8;background:transparent;color:#fff;cursor:pointer">Edit details</button><span id="status" role="status"></span><button id="theme" type="button" style="position:fixed;top:calc(12px + env(safe-area-inset-top, 0px));right:12px;z-index:20;font:inherit;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer"></button></nav>
 </header>
+<section class="pg" id="home"><h2>About Me</h2>
+<p>I am a self-motivated and dedicated Associate SQA Engineer with experience testing core banking, treasury and internet banking software. I value punctuality and responsibility, and I deliver quality work on time, even under pressure.</p>
 <div class="pipe">
 <h2>How I test</h2>
 <div class="steps"></div>
@@ -178,8 +180,187 @@ header>nav.pin{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-
 })();
 </script>
 
-<section class="pg" id="home"><h2>About Me</h2>
-<p>I am a self-motivated and dedicated Associate SQA Engineer with experience testing core banking, treasury and internet banking software. I value punctuality and responsibility, and I deliver quality work on time, even under pressure.</p>
+<div class="bug">
+<h2>Testing samples</h2>
+<div class="pick"><strong aria-live="polite">Requirement test</strong><div class="dots"></div></div>
+<div class="deck"><button type="button" class="arrow" data-go="-1" aria-label="Previous sample">❮</button><div class="stage">
+<div class="ticket rule">
+<div class="top"><strong>Requirement test: effective date rule</strong></div>
+<div class="tags"><span>Core banking, deposit</span><span>Parameter setup</span><span>Boundary values</span></div>
+<b>The rule</b><div>A new record’s date must be after the latest record (30 Jun 2025) and not after the current business date (3 Sep 2026).</div>
+<b>Try a date</b>
+<label class="try">Effective date <input type="date" value="2026-09-03"></label>
+<div class="verdict" role="status"></div>
+<div class="edges"><button type="button" data-d="2025-06-30">30 Jun 2025</button><button type="button" data-d="2025-07-01">1 Jul 2025</button><button type="button" data-d="2026-09-03">3 Sep 2026</button><button type="button" data-d="2026-09-04">4 Sep 2026</button></div>
+<b>Other checks</b>
+<div>✔ Only liability GLs can be selected or typed</div><div>✔ A record can be authorised and queried</div><div>✔ The existing setup screen still works as before</div>
+</div>
+<div class="ticket treasury" hidden>
+<div class="top"><strong>BUG-101: Back-dated Repo deal slip shows the wrong date</strong><span class="state" role="status">Open</span></div>
+<div class="tags"><span>Severity: Major</span><span>Priority: High</span><span>Treasury, demo system</span></div>
+<div class="flow" aria-live="polite">
+<div><em>Value date entered</em><strong>28 Dec</strong><i>Back date</i></div>
+<div><em>Date on deal slip</em><strong class="bal">29 Dec</strong><i class="res">❌ Does not match</i></div>
+</div>
+<b>Steps to reproduce</b>
+<div><div>1. Open a new Repo deal.</div><div>2. Set the value date one day before the as-on date.</div><div>3. Save and authorise the deal.</div><div>4. Open the deal slip and compare the dates.</div></div>
+<b>Expected result</b><div>The deal report date is the same as the value date.</div>
+<b>Actual result</b><div>The deal slip shows the as-on date instead of the value date.</div>
+<b>Related test scenarios</b>
+<div class="cover"><span></span><em>Back date</em><em>As-on date</em><em>Future date</em>
+<em>Repo</em><span>✓</span><span>✓</span><span>✓</span>
+<em>Reverse Repo</em><span>✓</span><span>✓</span><span>✓</span>
+<em>ALS</em><span>✓</span><span>✓</span><span>✓</span></div>
+<button type="button">Retest after fix</button>
+</div>
+<div class="ticket lms" hidden>
+<div class="top"><strong>Learning management system: test summary</strong></div>
+<div class="tags"><span>Registration and login</span><span>Quiz results</span><span>Profile</span><span>Bangla and English</span></div>
+<div class="stats"><div class="ring"><div>76%<small>passed</small></div></div>
+<div class="nums"><div><strong>17</strong>test cases</div><div class="good"><strong>13</strong>passed</div><div class="fail"><strong>4</strong>failed</div></div></div>
+<b>What failed</b>
+<div class="fails">
+<details><summary>Password recovery</summary>No option to recover a forgotten password was found.</details>
+<details><summary>Certificate download</summary>The download sometimes showed an exception error.</details>
+<details><summary>Address update</summary>Division, district, thana and post office were not saved, and many post offices were missing.</details>
+<details><summary>Change password</summary>The new password was not accepted, even when both entries matched.</details>
+</div>
+</div>
+</div><button type="button" class="arrow" data-go="1" aria-label="Next sample">❯</button></div>
+<small class="note">Test ideas based on a requirement, with program details left out.</small>
+</div>
+<style>
+.ticket{background:var(--card);border:1px solid var(--line);border-top:5px solid #ff7a8a;border-radius:14px;padding:18px 20px;margin-bottom:8px}
+.ticket.ok{border-top-color:#52e0a1}
+.ticket .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.ticket span{padding:3px 12px;border-radius:99px;border:1px solid var(--line);font-size:13px}
+.ticket .state{background:#ff7a8a;color:#2b0a10;border:0;font-weight:700}
+.ticket.ok .state{background:#52e0a1}
+.ticket .tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ticket>b{display:block;margin-top:10px;color:var(--accent)}
+.ticket ol{margin:4px 0;padding-left:22px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.flow>div{flex:1 1 200px;display:flex;flex-direction:column;padding:10px 14px;border:1px solid var(--line);border-radius:10px}
+.flow em,.flow i{font-style:normal;font-size:13px}
+.flow strong{font-size:20px}
+.cover{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:4px;margin-top:6px;font-size:13px;text-align:center}
+.cover>*{padding:6px 2px;border-bottom:1px solid var(--line)}
+.ticket .cover span{border-radius:0;border:0;border-bottom:1px solid var(--line);padding:6px 2px}
+.cover em{font-style:normal}
+.ticket button{margin-top:16px;font:700 14px inherit;font-family:inherit;padding:10px 18px;border:0;border-radius:99px;background:linear-gradient(135deg,#ffd166,#ff9f6e);color:#2b1a00;cursor:pointer}
+.pick{text-align:center;margin-bottom:12px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.dots span{width:36px;height:6px;border-radius:9px;background:#ffffff33;overflow:hidden}
+.dots span i{display:block;height:100%;width:0;background:#ffd166}
+.dots span.on i{width:100%}
+.dots.auto span.on i{animation:fill 7s linear both}
+.dots.auto.paused span.on i{animation-play-state:paused}
+@keyframes fill{from{width:0}}
+.deck{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:10px;align-items:start}
+.deck .arrow{position:sticky;top:45vh;margin-top:150px;width:48px;height:48px;border-radius:50%;border:2px solid #fff8;background:linear-gradient(135deg,#ffd166,#ff9f6e);color:#2b1a00;font-size:20px;cursor:pointer;animation:pulse 2s ease-out infinite}
+.deck .arrow:hover{scale:1.15}
+@keyframes pulse{from{box-shadow:0 0 0 0 #ffd166aa}to{box-shadow:0 0 0 14px #ffd16600}}
+.stage{perspective:1200px}
+.stage .ticket{margin:0}
+.stats .ring,.nums>div,.fails details{animation:pop .5s ease both}
+.nums>div:nth-child(2){animation-delay:.1s}.nums>div:nth-child(3){animation-delay:.2s}
+.fails details:nth-child(2){animation-delay:.1s}.fails details:nth-child(3){animation-delay:.2s}.fails details:nth-child(4){animation-delay:.3s}
+@keyframes pop{from{opacity:0;translate:0 18px}}
+.flow .res{animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+@media (max-width:600px){.deck{grid-template-columns:32px minmax(0,1fr) 32px;gap:4px}.deck .arrow{width:32px;height:32px;padding:0;font-size:14px}.ticket{padding:14px 10px}}
+.ticket.rule{border-top-color:#ffd166}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.try input{font:inherit;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:#fff;color:#12324a;color-scheme:light}
+.verdict{margin:10px 0;padding:12px;border-radius:10px;font-weight:700;background:#52e0a1;color:#06301d}
+.verdict.no{background:#ff7a8a;color:#2b0a10}
+.edges{display:flex;flex-wrap:wrap;gap:8px}
+.ticket .edges button{margin:0;padding:8px 12px}
+.ticket.lms{border-top-color:#7ff0e0}
+.ticket.in{animation:slide .45s ease both}
+@keyframes slide{from{opacity:0;transform:translateX(calc(var(--from,1)*80px)) rotateY(calc(var(--from,1)*25deg)) scale(.95)}}
+.stats{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:center;margin:14px 0}
+.ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#52e0a1 0 76.5%,#ff7a8a 0)}
+.ring>div{width:86px;height:86px;border-radius:50%;background:var(--card);display:grid;place-content:center;text-align:center;font-size:22px;font-weight:700}
+.ring small{display:block;font-size:12px;font-weight:400}
+.nums{display:flex;gap:10px}
+.nums>div{min-width:84px;padding:8px;border:1px solid var(--line);border-radius:12px;text-align:center;font-size:13px}
+.nums strong{display:block;font-size:26px}
+.nums .good strong{color:#52e0a1}.nums .fail strong{color:#ff7a8a}
+.fails details{margin-top:8px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid #ff7a8a;border-radius:10px}
+.fails summary{cursor:pointer;font-weight:700}
+@media (prefers-reduced-motion:reduce){.ticket.in,.deck .arrow,.stats .ring,.nums>div,.fails details,.flow .res{animation:none}}
+</style>
+<script>
+(()=>{
+  const card=document.querySelector('.ticket.rule'),input=card.querySelector('input'),out=card.querySelector('.verdict');
+  function check(){
+    const d=input.value;
+    const why=!d?'Rejected: enter a date':d<='2025-06-30'?'Rejected: not after the latest record':d>'2026-09-03'?'Rejected: after the current business date':'';
+    out.textContent=why?'❌ '+why:'✅ Accepted';
+    out.classList.toggle('no',!!why);
+  }
+  input.addEventListener('input',check);
+  card.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.d;check();}));
+  check();
+})();
+</script>
+<script>
+(()=>{
+  const cards=[...document.querySelectorAll('.ticket')],title=document.querySelector('.pick strong'),note=document.querySelector('.bug .note');
+  const bug=document.querySelector('.bug'),dots=document.querySelector('.dots'),stage=document.querySelector('.stage');
+  const names=['Requirement test','Treasury bug report','LMS test summary'];
+  const notes=['Test ideas based on a requirement, with program details left out.','The defect and dates are illustrative, not from a client system.','A summary of test cases I wrote in 2022. Client and product details are left out.'];
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  cards.forEach(()=>{const d=document.createElement('span');d.append(document.createElement('i'));dots.append(d);});
+  dots.firstChild.classList.add('on');
+  let at=0;
+  function count(){
+    const nums=[...document.querySelectorAll('.nums strong')],ring=document.querySelector('.ring'),pct=ring.firstElementChild.firstChild;
+    const goal=[17,13,4];let t0;
+    requestAnimationFrame(function step(t){
+      t0=t0||t;const k=calm?1:Math.min(1,(t-t0)/1100);
+      nums.forEach((n,i)=>n.textContent=Math.round(goal[i]*k));
+      pct.textContent=Math.round(76*k)+'%';
+      ring.style.background=`conic-gradient(#52e0a1 0 ${76.5*k}%,#ff7a8a 0 ${100*k}%,#ffffff22 0)`;
+      if(k<1)requestAnimationFrame(step);
+    });
+  }
+  function go(d){
+    at=(at+d+cards.length)%cards.length;
+    cards.forEach((c,n)=>{c.hidden=n!==at;c.classList.toggle('in',n===at);c.style.setProperty('--from',d);});
+    [...dots.children].forEach((x,n)=>x.classList.toggle('on',n===at));
+    title.textContent=names[at];note.textContent=notes[at];
+    if(at===2)count();
+  }
+  // auto-play until the visitor takes control
+  if(!calm){
+    dots.classList.add('auto','paused');
+    dots.addEventListener('animationend',()=>go(1));
+    new IntersectionObserver(e=>dots.classList.toggle('paused',!e[0].isIntersecting),{threshold:.4}).observe(stage);
+  }
+  const stop=()=>dots.classList.remove('auto');
+  bug.addEventListener('pointerdown',stop);bug.addEventListener('keydown',stop);
+  stage.addEventListener('mouseenter',stop);
+  document.querySelectorAll('.deck .arrow').forEach(b=>b.addEventListener('click',()=>{stop();go(Number(b.dataset.go));}));
+  let x=null;
+  stage.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
+  stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>60)go(dx<0?1:-1);},{passive:true});
+})();
+</script>
+<script>
+(()=>{
+  const t=document.querySelector('.ticket.treasury'),b=t.querySelector('button'),st=t.querySelector('.state');
+  b.addEventListener('click',()=>{
+    const ok=t.classList.toggle('ok');
+    st.textContent=ok?'Closed: retest passed':'Open';
+    b.textContent=ok?'Reopen bug':'Retest after fix';
+    t.querySelector('.bal').textContent=ok?'28 Dec':'29 Dec';
+    t.querySelector('.res').textContent=ok?'✅ Matches':'❌ Does not match';
+  });
+})();
+</script>
+<style>.pg>.pipe,.pg>.bug{opacity:1!important;filter:none!important;scale:1!important;outline:0!important}</style>
 <h2 id="tests">What I test</h2>
 <div class="f"><button data-f="all" aria-pressed="true">All</button><button data-f="core" aria-pressed="false">Core banking</button><button data-f="money" aria-pressed="false">Treasury</button><button data-f="app" aria-pressed="false">App</button></div>
 <table>
@@ -260,6 +441,7 @@ function show(){
   pages.forEach(p=>p.hidden=p.id!==id);
   document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   document.querySelector('.pipe').hidden=id!=='home';
+  document.querySelector('.bug').hidden=id!=='home';
   jump(id);
 }
 function pin(){
